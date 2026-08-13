@@ -1,0 +1,29 @@
+import json
+import os
+
+FILE_NAME = "tasks.json"
+
+
+def load_tasks():
+    """
+    Load tasks from the JSON file.
+    """
+
+    if not os.path.exists(FILE_NAME):
+        return []
+
+    try:
+        with open(FILE_NAME, "r") as file:
+            return json.load(file)
+
+    except (json.JSONDecodeError, FileNotFoundError):
+        return []
+
+
+def save_tasks(tasks):
+    """
+    Save tasks to the JSON file.
+    """
+
+    with open(FILE_NAME, "w") as file:
+        json.dump(tasks, file, indent=4)
